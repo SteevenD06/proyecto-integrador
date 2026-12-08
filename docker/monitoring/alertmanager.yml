@@ -1,0 +1,15 @@
+# El user_data de Terraform reemplaza los PLACEHOLDER al desplegar en AWS.
+route:
+  receiver: sns
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 1h
+
+receivers:
+  - name: sns
+    sns_configs:
+      - topic_arn: TOPIC_ARN_PLACEHOLDER
+        sigv4:
+          region: REGION_PLACEHOLDER
+        subject: '[ALERTA] {{ .CommonLabels.alertname }}'
+        message: '{{ range .Alerts }}{{ .Annotations.summary }}{{ "\n" }}{{ end }}'

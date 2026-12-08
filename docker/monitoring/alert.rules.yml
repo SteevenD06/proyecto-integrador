@@ -1,0 +1,42 @@
+groups:
+  - name: proyecto-integrador
+    rules:
+      - alert: ContenedorNextcloudCaido
+        expr: absent(container_last_seen{name="nextcloud"})
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "El contenedor de Nextcloud no esta en ejecucion"
+
+      - alert: ContenedorBaseDeDatosCaido
+        expr: absent(container_last_seen{name="nextcloud-db"})
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "El contenedor de MariaDB no esta en ejecucion"
+
+      - alert: ExporterCaido
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "El target {{ $labels.job }} no responde"
+
+      - alert: CPUAlta
+        expr: 100 - (avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) * 100) > 85
+        for: 3m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU del servidor por encima del 85%"
+
+      - alert: DiscoCasiLleno
+        expr: (node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"}) < 0.2
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Disco con menos del 20% libre"

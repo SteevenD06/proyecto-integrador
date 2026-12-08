@@ -1,0 +1,4 @@
+# Copia a terraform.tfvars y completa
+my_ip_cidr  = "TU.IP.PUBLICA.AQUI/32"
+alert_email = "tucorreo@ejemplo.com"
+repo_url    = "https://github.com/TU_USUARIO/proyecto-integrador.git"
